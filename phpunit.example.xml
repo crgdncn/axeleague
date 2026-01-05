@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.0/phpunit.xsd"
+         colors="true"
+         bootstrap="tests/bootstrap.php"
+         cacheDirectory="phpunit/cache">
+    <php>
+        <ini name="memory_limit" value="-1"/>
+        <ini name="error_reporting" value="E_ALL &amp; ~E_USER_DEPRECATED"/>
+    </php>
+
+    <testsuites>
+        <testsuite name="unit">
+            <directory>tests/TestCase/Unit</directory>
+        </testsuite>
+        <testsuite name="integration">
+            <directory>tests/TestCase/Integration</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory suffix=".php">src</directory>
+        </include>
+    </source>
+
+    <extensions>
+        <bootstrap class="Cake\TestSuite\Fixture\Extension\PhpunitExtension"/>
+    </extensions>
+</phpunit>

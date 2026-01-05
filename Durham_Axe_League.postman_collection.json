@@ -1,0 +1,1269 @@
+{
+	"info": {
+		"_postman_id": "durham-axe-league-api",
+		"name": "Durham Axe League API",
+		"description": "Complete API collection for Durham Axe League management system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8765",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "league_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "ruleset_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "match_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "round_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "throw_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "registration_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "arena_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "device_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "player_id",
+			"value": "1",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('jwt_token', response.token);",
+									"    pm.collectionVariables.set('user_id', response.user.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@durhamaxe.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"newuser@example.com\",\n    \"password\": \"SecurePass123!\",\n    \"name\": \"John Doe\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Email",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/verify-email?token=verification-token-here",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"verify-email"
+							],
+							"query": [
+								{
+									"key": "token",
+									"value": "verification-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Resend Verification Email",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"user@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/resend-verification",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"resend-verification"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Email",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"new_email\": \"newemail@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/update-email",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"update-email"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"current_password\": \"OldPassword123!\",\n    \"new_password\": \"NewPassword123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/change-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"change-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Rulesets",
+			"item": [
+				{
+					"name": "Get All Rulesets",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/rulesets",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rulesets"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Ruleset by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/rulesets/{{ruleset_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rulesets",
+								"{{ruleset_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Ruleset (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Custom Rules\",\n    \"bullseye_points\": 6,\n    \"middle_ring_points\": 4,\n    \"outer_ring_points\": 2,\n    \"clutch_inner_bullseye_points\": 7,\n    \"clutch_outer_bullseye_points\": 7,\n    \"clutch_middle_ring_points\": 4,\n    \"clutch_outer_ring_points\": 2,\n    \"line_scoring_enabled\": false,\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/rulesets",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rulesets"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Ruleset (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Rules\",\n    \"bullseye_points\": 7\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/rulesets/{{ruleset_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rulesets",
+								"{{ruleset_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Ruleset (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/rulesets/{{ruleset_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rulesets",
+								"{{ruleset_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Leagues",
+			"item": [
+				{
+					"name": "Get All Leagues",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/leagues",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leagues"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get League by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/leagues/{{league_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leagues",
+								"{{league_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create League (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Summer League 2024\",\n    \"ruleset_id\": 1,\n    \"season\": \"Summer\",\n    \"year\": 2024,\n    \"start_date\": \"2024-06-01\",\n    \"end_date\": \"2024-08-31\",\n    \"max_players\": 40,\n    \"cost\": 75.00,\n    \"registration_open_date\": \"2024-05-01\",\n    \"registration_close_date\": \"2024-05-25\",\n    \"is_marathon\": false,\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leagues",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leagues"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete League (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/leagues/{{league_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leagues",
+								"{{league_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Schedule (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"weeks\": [\n        {\n            \"week_number\": 1,\n            \"day_of_week\": \"monday\",\n            \"start_time\": \"18:00:00\"\n        },\n        {\n            \"week_number\": 2,\n            \"day_of_week\": \"monday\",\n            \"start_time\": \"18:00:00\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leagues/{{league_id}}/generate-schedule",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leagues",
+								"{{league_id}}",
+								"generate-schedule"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get League Weeks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/leagues/{{league_id}}/weeks",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leagues",
+								"{{league_id}}",
+								"weeks"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Registrations",
+			"item": [
+				{
+					"name": "Get Registrations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/registrations?league_id={{league_id}}&status=pending",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"registrations"
+							],
+							"query": [
+								{
+									"key": "league_id",
+									"value": "{{league_id}}"
+								},
+								{
+									"key": "status",
+									"value": "pending"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Registration",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"league_id\": {{league_id}},\n    \"amount\": 75.00\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/registrations",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"registrations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Approve Registration (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/registrations/{{registration_id}}/approve",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"registrations",
+								"{{registration_id}}",
+								"approve"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reject Registration (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/registrations/{{registration_id}}/reject",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"registrations",
+								"{{registration_id}}",
+								"reject"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Registration (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/registrations/{{registration_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"registrations",
+								"{{registration_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Move Registrations (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"registration_ids\": [1, 2, 3],\n    \"target_league_id\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/registrations/move",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"registrations",
+								"move"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Quick Register Walk-in (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"walkin@example.com\",\n    \"name\": \"Walk-in Player\",\n    \"league_id\": {{league_id}},\n    \"auto_approve\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/registrations/quick-register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"registrations",
+								"quick-register"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Matches",
+			"item": [
+				{
+					"name": "Get Matches",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/matches?league_id={{league_id}}&week_number=1&status=scheduled",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"matches"
+							],
+							"query": [
+								{
+									"key": "league_id",
+									"value": "{{league_id}}"
+								},
+								{
+									"key": "week_number",
+									"value": "1"
+								},
+								{
+									"key": "status",
+									"value": "scheduled"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Match by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/matches/{{match_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"matches",
+								"{{match_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Move Match (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"match_id\": {{match_id}},\n    \"new_week_id\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/matches/move",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"matches",
+								"move"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Record Forfeit (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"forfeiting_player_id\": {{player_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/matches/{{match_id}}/forfeit",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"matches",
+								"{{match_id}}",
+								"forfeit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Record Throw",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"round_number\": 1,\n    \"throw_number\": 1,\n    \"player_id\": {{player_id}},\n    \"target_zone\": \"bullseye\",\n    \"is_clutch\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/matches/{{match_id}}/record-throw",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"matches",
+								"{{match_id}}",
+								"record-throw"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Lock Match to Arena",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"arena_id\": {{arena_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/matches/{{match_id}}/lock",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"matches",
+								"{{match_id}}",
+								"lock"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unlock Match",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/matches/{{match_id}}/unlock",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"matches",
+								"{{match_id}}",
+								"unlock"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Rounds",
+			"item": [
+				{
+					"name": "Get Round Version",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/rounds/{{round_id}}/version",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rounds",
+								"{{round_id}}",
+								"version"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Round Changes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/rounds/{{round_id}}/changes?since_version=5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rounds",
+								"{{round_id}}",
+								"changes"
+							],
+							"query": [
+								{
+									"key": "since_version",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Throws",
+			"item": [
+				{
+					"name": "Correct Throw (During Round)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"target_zone\": \"middle_ring\",\n    \"is_clutch\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/throws/{{throw_id}}/correct",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"throws",
+								"{{throw_id}}",
+								"correct"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Correct Throw",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"target_zone\": \"outer_ring\",\n    \"is_clutch\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/throws/{{throw_id}}/admin-correct",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"throws",
+								"{{throw_id}}",
+								"admin-correct"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Throw",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/throws/{{throw_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"throws",
+								"{{throw_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Arenas",
+			"item": [
+				{
+					"name": "Get All Arenas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/arenas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"arenas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Arena by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/arenas/{{arena_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"arenas",
+								"{{arena_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Scoring Devices",
+			"item": [
+				{
+					"name": "Get All Devices",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/scoring-devices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"scoring-devices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Enter Scoring Mode",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"match_id\": {{match_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/scoring-devices/{{device_id}}/enter-scoring-mode",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"scoring-devices",
+								"{{device_id}}",
+								"enter-scoring-mode"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Exit Scoring Mode",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"password\": \"admin-password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/scoring-devices/{{device_id}}/exit-scoring-mode",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"scoring-devices",
+								"{{device_id}}",
+								"exit-scoring-mode"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Player Statistics",
+			"item": [
+				{
+					"name": "Get Player Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/players/{{player_id}}/statistics",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"players",
+								"{{player_id}}",
+								"statistics"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Player Axe Names",
+			"item": [
+				{
+					"name": "Get Current User Axe Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/player-axe-names/current",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"player-axe-names",
+								"current"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Current User Axe Name",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"axe_name\": \"Thunder Striker\",\n    \"league_id\": {{league_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/player-axe-names/current",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"player-axe-names",
+								"current"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Current User Axe Name",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/player-axe-names/current",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"player-axe-names",
+								"current"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

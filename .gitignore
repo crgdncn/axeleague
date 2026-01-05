@@ -1,0 +1,42 @@
+# CakePHP specific files
+/vendor/*
+/config/.env
+/tmp/*
+/logs/*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+
+# IDE files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+nbproject/
+
+# Composer
+composer.phar
+composer.lock
+
+# Node (if using any build tools)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Test coverage
+phpunit/*
+phpunit.xml
+phpunit.coverage.xml
+
+# Keep empty directories
+!tmp/.gitkeep
+!logs/.gitkeep
